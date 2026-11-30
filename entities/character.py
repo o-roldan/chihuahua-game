@@ -19,8 +19,9 @@ class Character(GameEntity):
     FRAME_COUNT = 4
     FRAME_DURATION_MS = 400
 
-    def __init__(self, display, x: int, y: int):
+    def __init__(self, display, x: int, y: int, sprite_path: str = SPRITE_PATH):
         super().__init__(display)
+        self.sprite_path = sprite_path
         self.speed = CHARACTER_SPEED
         self._load_sprites()
         self._init_states()
@@ -35,7 +36,7 @@ class Character(GameEntity):
         self.sprinting = False
 
     def _load_sprites(self):
-        sheet = pygame.image.load(self.SPRITE_PATH)
+        sheet = pygame.image.load(self.sprite_path)
         total_w, total_h = sheet.get_size()
         half_h = total_h // 2
         frame_w = total_w // self.FRAME_COUNT

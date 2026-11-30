@@ -19,6 +19,8 @@ class Level:
         self.tile_data = data["tiles"]
         self.start_pos = tuple(data["start"])
         self.target = tuple(data["target"])
+        self.target_2 = tuple(data["target_2"])
+        self.start_pos_2 = tuple(data["start_2"])
         self.ball_spawn = tuple(data["ball_spawn"])
         self.tiles = self._load_tiles()
 
@@ -32,6 +34,7 @@ class Level:
                 image = image.convert_alpha()
             image = pygame.transform.scale(image, (TILE_SIZE, TILE_SIZE))
             tiles[tile_id] = image
+            tiles[-tile_id] = pygame.transform.flip(image, True, False)  # mirrored side
         return tiles
 
     def draw(self, surface):
